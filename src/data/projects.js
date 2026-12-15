@@ -57,7 +57,6 @@ export const projects = [
     },
     access: { locked: true },
     links: {
-      overview: 'https://www.behance.net/gallery/255945815/Confidential-Rebuilding-a-product-from-scratch',
       page: '/work/akur8-core-redesign',
     },
   },
@@ -90,7 +89,6 @@ export const projects = [
     },
     access: { locked: true },
     links: {
-      overview: 'https://www.behance.net/gallery/256089095/Building-Agentic-flows-in-3-months',
       page: '/work/akur8-agentic-mvp',
     },
   },
