@@ -95,6 +95,7 @@
         <div ref="content" class="case-content">
           <header class="intro">
             <h1 class="page-title">{{ title }}</h1>
+            <p v-if="caseStudy.summary" class="text muted summary">{{ caseStudy.summary }}</p>
           </header>
 
           <!-- Sections: big title + title + text + images, all optional -->
@@ -120,7 +121,12 @@
                     <em v-if="i % 2">{{ part }}</em><template v-else>{{ part }}</template>
                   </template>
                 </p>
-                <p v-for="(paragraph, i) in section.paragraphs" :key="i" class="text muted">{{ paragraph }}</p>
+                <template v-for="(paragraph, i) in section.paragraphs" :key="i">
+                  <ul v-if="paragraph.list" class="text muted bullets">
+                    <li v-for="(item, j) in paragraph.list" :key="j"><strong>{{ item.lead }}</strong>{{ item.text }}</li>
+                  </ul>
+                  <p v-else class="text muted">{{ paragraph }}</p>
+                </template>
               </div>
             </div>
 
@@ -407,6 +413,28 @@ export default {
 
   .text.muted {
     color: #3D3D3D;
+  }
+
+  /* Bulleted list inside a section's text: { list: [{ lead, text }] }, lead in bold */
+  .bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .text.bullets {
+    list-style: disc;
+    padding-left: 1.25em;
+  }
+
+  .bullets strong {
+    font-weight: var(--semi-bold);
+  }
+
+  /* TL;DR under the page title */
+  .intro .summary {
+    margin-top: 1.5rem;
+    max-width: 40rem;
   }
 
   ul,

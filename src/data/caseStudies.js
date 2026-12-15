@@ -6,6 +6,7 @@
 //
 // {
 //   title:    page title (defaults to the project headline)
+//   summary:  short TL;DR paragraph under the title
 //   hero:     image (defaults to the project cover)
 //   logo:     { src, width, height }  company logo opening the meta row under the hero
 //             (defaults to the project title as text)
@@ -14,7 +15,8 @@
 //     display: big title on the left (e.g. 'Context'). Sections with one are
 //              numbered and listed in the sticky summary on the left
 //     title:   short bold lead
-//     text:    string or string[] (one paragraph each)
+//     text:    string or string[] (one paragraph each). An item can also be a
+//              bulleted list: { list: [{ lead, text }] }, lead in bold
 //     media:   [{ layout, figures }]  one row of images per entry
 //              layout: 'big'   (default) one image at reading width
 //                      'bleed' one image on a full-width tinted band
@@ -260,6 +262,7 @@ export const caseStudies = {
   // Hero defaults to the project cover.
   'akur8-agentic-mvp': {
     title: 'Making AI agents trustworthy in a regulated industry, in 3 months',
+    summary: 'Akur8 had three months to turn an AI agent prototype into a product insurers could trust. I designed the guardrails and interface that keep the user in charge: 3 agents shipped, 1,300+ requests in the first month.',
     facts: [
       { label: 'Timeline', text: 'Mar. 2026 - May 2026' },
       { label: 'Role', text: 'Product Designer' },
@@ -269,31 +272,44 @@ export const caseStudies = {
     sections: [
       {
         display: 'Context',
-        title: 'Competitors were shipping AI agents. In a regulated industry, an AI that acts on its own is a liability.',
+        title: 'In a regulated industry, an AI that acts on its own is a liability. Yet competitors were already shipping AI agents.',
         text: [
-          'Akur8’s promise to actuaries rests on two things that rarely coexist: power, through automation, and transparency, because everything must hold up to an audit. Agentic AI pushes power much further: from a single sentence, an agent can import models, build reports or edit dozens of blocks. It also threatens transparency, because the model never behaves the same way twice.',
-          'An engineer had built a proof of concept: a chat panel inside Rate, Akur8’s pricing module, running Claude on AWS Bedrock, able to import risk models and create reports. It worked, and it raised more questions than it answered. Leadership gave us three months to turn it into a real product. Two constraints framed everything:',
+          'Akur8 helps insurers set their prices. Its value for actuaries relies on two things:',
+          {
+            list: [
+              { lead: 'Power', text: ', through automation.' },
+              { lead: 'Transparency', text: ', because everything must be auditable.' },
+            ],
+          },
+          'Agentic AI pushes power much further: from a single sentence, an agent can import models, build reports or edit dozens of blocks. It also threatens transparency, because the model never behaves the same way twice.',
+          'It all started when an engineer experimented with a proof of concept: a chat panel inside Akur8. It worked, and it raised more questions than it answered. Leadership gave us three months to turn it into a real product. Two constraints framed everything:',
         ],
       },
       {
         continued: true,
         columns: [
           {
-            title: 'Data sensitivity.',
-            text: 'Even without raw data, what the model sees (project structure, coefficients, variable levels) is confidential to an insurer. Requests had to stay inside AWS, and inside the EU for EU clients.',
+            title: 'Confidentiality.',
+            text: 'What the AI sees is sensitive for insurers, so data had to stay within AWS, and within the EU for EU clients.',
           },
           {
-            title: 'Positioning.',
-            text: 'Shipping late was a risk. Shipping something that broke a client’s rating structure in a demo was a bigger one.',
+            title: 'Reputation.',
+            text: 'Shipping late was a risk. Breaking a client’s pricing in a demo was a bigger one.',
           },
         ],
       },
       {
         display: 'Discovery',
-        title: 'First, understand the material: an agent is not a chatbot.',
+        title: 'What is an agent?',
         text: [
-          'I framed AI in three levels to align the team. An LLM answers a prompt, limited to what it’s given. An AI workflow follows steps a person designed, calling tools along the way. An agent decides its own steps: it reasons, picks a tool, acts, looks at the result and starts again, until the job is done.',
-          'In Akur8, that loop is what makes agents powerful: ask “add the level 75+ to Age in every model block”, and the agent lists the project’s blocks, finds those using Age, reads their coefficients and edits each one. Dozens of manual edits become one sentence.',
+          'I framed AI in three levels to align the team:',
+          {
+            list: [
+              { lead: 'LLM', text: ': answers a prompt, limited to what it’s given.' },
+              { lead: 'AI workflow', text: ': follows steps a person designed, calling tools along the way.' },
+              { lead: 'Agent', text: ': decides its own steps. It reasons, picks a tool, acts, looks at the result and starts again, until the job is done.' },
+            ],
+          },
         ],
         media: [
           {
@@ -317,11 +333,11 @@ export const caseStudies = {
         columns: [
           {
             title: 'It goes beyond its brief.',
-            text: 'Given raw API access, an agent opened in one Risk project could edit other projects. In pricing, a silent change to a client’s rating structure is the worst possible failure.',
+            text: 'An agent opened in one Risk project could edit other projects. A silent change to a client’s rating structure is the worst possible failure.',
           },
           {
             title: 'It can loop, out of sight.',
-            text: 'One agent ran the same query 50 times in a row, and every call to the model is billed. Meanwhile, a planner dispatching five specialised agents left users waiting, then dropped a wall of text on them.',
+            text: 'One agent ran the same query 50 times in a row, and every call to the model is billed.',
           },
           {
             title: 'It never does the same thing twice, and users misread who acts.',
@@ -338,23 +354,34 @@ export const caseStudies = {
         continued: true,
         columns: [
           {
-            title: 'Scope.',
-            text: 'What can an agent touch, and when? Which projects can it edit, and what happens if a person edits the same one at the same time? A security question, and a mental-model one.',
+            title: '1. Scope.',
+            text: 'What can an agent touch, and when? Which projects can it edit, and what happens if a person edits the same one at the same time?',
           },
           {
-            title: 'Consent.',
+            title: '2. Consent.',
             text: 'When must it ask? Too often and nobody uses it, too rarely and nobody trusts it.',
           },
           {
-            title: 'Traceability.',
-            text: 'Auditors and teammates need to know what changed, and why. As our project lead put it: “Traceability even of why a change has been made can be hugely valuable to our customers.”',
+            title: '3. Traceability.',
+            text: 'Auditors and teammates need to know what changed, and why.',
           },
         ],
       },
       {
         display: 'Solution',
         title: 'Define the boundaries first, then design the interface that makes them visible.',
-        text: 'Before drawing any screen, we sorted every action into three groups: autonomous (read), assisted (create and update, which need approval) and restricted (delete, never offered as a tool). The MVP shipped read and create tools only, keeping updates for later so they wouldn’t block the date. I then turned the proof of concept’s panel, docked in Rate, into a floating window that follows users across modules, with its project pinned.',
+        text: [
+          'Before drawing any screen, we sorted every action into three groups:',
+          {
+            list: [
+              { lead: 'Autonomous', text: ': the agent acts on its own.' },
+              { lead: 'Assisted', text: ': the user must approve.' },
+              { lead: 'Restricted', text: ': never offered to the agent.' },
+            ],
+          },
+          'The MVP shipped read and create tools only, keeping updates for later so they wouldn’t block the date.',
+          'I then turned the proof of concept’s panel, docked in Rate, into a floating window that follows users across modules, with its project pinned.',
+        ],
         media: [
           {
             figures: [{
@@ -398,11 +425,11 @@ export const caseStudies = {
         columns: [
           {
             title: 'Narrow agents, picked by the user.',
-            text: 'Rather than one free prompt with automatic routing, I had the user pick an agent: picking an agent means picking a use case. Each one does a narrow job well: 95% of “add levels to many blocks” requests were about exact-match variables, so the agent designed for it ignores other match types and says what it skipped, rather than pretending to handle everything.',
+            text: 'Rather than one free prompt with automatic routing, I had the user pick an agent: picking an agent means picking a use case.',
           },
           {
             title: 'Read everywhere, write only here, one agent at a time.',
-            text: 'The agent can read across projects but only edit the one where the chat started. I pinned that project in the window, with a warning when the user navigates away. While the agent runs, I had the project lock, exactly like a plan: in Akur8, any computation locks the whole project behind a progress bar, so nobody, human or agent, can launch another on top of it. Users already knew that behaviour, so it cost nothing to learn.',
+            text: 'The agent can read across projects but only edit the one where the chat started. I pinned that project in the window, with a warning when the user navigates away. We treated the agent like another user: when it acts on a project, it’s exactly as if a teammate were making that change. The rules users already know still apply.',
           },
           {
             title: 'Limits, up front.',
@@ -413,7 +440,7 @@ export const caseStudies = {
       {
         continued: true,
         title: '2. Consent: what the agent does, and who decides',
-        text: 'The agent doesn’t return screens; it returns typed messages. So I had each tool declare, in its own definition, what to show while it runs and what to ask before it runs. The design system became part of the agent’s tooling.',
+        text: 'The agent can’t draw interfaces; it only sends messages. So each of its tools defines what to show while it runs, and what to ask before acting. The design system became part of how the agent works.',
         media: [
           {
             figures: [{
@@ -431,7 +458,7 @@ export const caseStudies = {
         columns: [
           {
             title: 'Formatted tool calls, then confirm before acting.',
-            text: 'Instead of raw reasoning, I designed a readable list of what the agent is doing, which collapses to “Thought for N seconds” once done. Before anything changes, the agent proposes the exact action and the user approves or rejects it. After weighing it with the team, I scoped undo across mixed human and agent edits out of the MVP: approval before acting covered the risk first.',
+            text: 'Instead of raw reasoning, I designed a readable list of what the agent is doing. We weighed the pros and cons of an undo feature, but it wasn’t technically feasible. Instead, we went with a confirmation message: before acting, the agent asks the user to approve or reject each change.',
           },
           {
             title: 'Control, at every moment.',
@@ -464,7 +491,7 @@ export const caseStudies = {
         columns: [
           {
             title: 'Workspace-wide history, read-only for anyone but the author.',
-            text: 'I raised privacy and adoption risks against making every chat visible to the whole workspace. Leadership chose transparency, in line with the company’s collaborative position, and I designed for it: status, project and author are visible at a glance, and only the author can continue a chat.',
+            text: 'Every chat is visible to the whole workspace. I flagged that this could make people hesitant to use it. Leadership chose transparency, in line with the company’s collaborative culture, so I made status, project and author visible at a glance, and only the author can continue a chat.',
           },
           {
             title: 'Status, from anywhere.',
@@ -475,7 +502,7 @@ export const caseStudies = {
       {
         display: 'Impact',
         title: 'A new agent is now configuration, not a project.',
-        text: 'Message types, components, permission model and context rules are defined once, so a new agent becomes mostly configuration rather than a new project. With the team, we picked three agents to start with: Rate making (builds rating structures), Reporting, and Rate module (finds rate projects, folders and more). Pilot users sent 80+ requests a day each, and the first month passed 1,300 requests. Batch level edits and data cleaning are already queued behind them.',
+        text: 'Because the building blocks (messages, components, permissions) are defined once, adding a new agent is mostly configuration. We launched three agents: one to build pricing structures, one for reports, and one to find projects and folders.',
         // Shows the project's metrics (from projects.js) after the text
         metrics: true,
       },
