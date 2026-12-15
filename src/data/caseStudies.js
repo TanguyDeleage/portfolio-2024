@@ -385,10 +385,10 @@ export const caseStudies = {
         media: [
           {
             figures: [{
-              src: `${AKUR8_AGENTIC}/floating-window.png`,
-              alt: 'The floating Rate making agent window over a Rate project’s rating structure, with the project pinned as context at the top and a table of base rates by coverage in its answer',
-              width: 2880,
-              height: 1800,
+              src: `${AKUR8_AGENTIC}/Akur8_Agent_Window_Controls.mp4`,
+              alt: 'The floating Rate making agent window over the Akur8 workspace, being moved and resized with its window controls, with the project pinned as context at the top',
+              width: 1920,
+              height: 1080,
               caption: 'A floating window over the workspace, instead of the proof of concept’s panel docked in Rate: it follows users across modules, and the chat’s project stays pinned at the top.',
             }],
           },
@@ -472,17 +472,13 @@ export const caseStudies = {
         text: 'An agent’s work has to outlive the chat.',
         media: [
           {
-            layout: 'pair',
-            align: 'end',
-            figures: [
-              {
-                src: `${AKUR8_AGENTIC}/workspace-history.png`,
-                alt: 'Workspace history pane listing chats by day, each with its task, a link to its Rate project and its author’s avatar; the top chat is running (spinner) and the next one is unread (dot)',
-                width: 1224,
-                height: 1600,
-                caption: 'Every chat, its project, its author and its status, visible to the whole workspace.',
-              },
-            ],
+            figures: [{
+              src: `${AKUR8_AGENTIC}/Akur8_Agent_States.mp4`,
+              alt: 'The agent’s states across the platform: workspace history listing chats with their project, author and status, and the top-bar icon going from idle to running to unread',
+              width: 1920,
+              height: 1080,
+              caption: 'Every chat, its project, its author and its status, visible to the whole workspace.',
+            }],
           },
         ],
       },
