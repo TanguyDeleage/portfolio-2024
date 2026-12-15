@@ -70,10 +70,12 @@
         Unlock projects
         <WorkIcon name="lock-open" />
       </button>
+      <!-- An external preview (no page on the site) leads with its icon instead of trailing an arrow -->
       <a v-else-if="link" :href="link.href" class="btn primary" v-bind="link.external ? { target: '_blank', rel: 'noopener' } : {}">
+        <WorkIcon v-if="link.preview" name="external-link" />
         View project
         <span class="visually-hidden">: {{ project.title }}<template v-if="link.external"> (opens in a new tab)</template></span>
-        <WorkIcon :name="link.external ? 'external-link' : 'arrow-right'" />
+        <WorkIcon v-if="!link.preview" :name="link.external ? 'external-link' : 'arrow-right'" />
       </a>
     </div>
   </div>

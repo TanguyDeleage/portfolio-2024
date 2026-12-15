@@ -127,7 +127,7 @@ export default {
         { label: '01 Research', tools: [{ name: 'Dust', src: dust }, { name: 'Dovetail', src: dovetail }] },
         { label: '02 Explore', tools: [{ name: 'Pen & paper', src: penPaper }, { name: 'Figma', src: figma }, { name: 'Cursor', src: cursor }] },
         { label: '03 Prototype', tools: [{ name: 'Figma', src: figma }, { name: 'Claude', src: claude }, { name: 'GitHub', src: github }] },
-        { label: '04 Validate · human', human: true, tools: [{ name: 'Users & team', src: users }] },
+        { label: '04 Validate with humans', human: true, tools: [{ name: 'Users & team', src: users }] },
       ],
       // TODO: fill with real content
       currently: [

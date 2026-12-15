@@ -27,7 +27,7 @@
 
 import { computed, defineAsyncComponent } from 'vue'
 import { route } from './router.js'
-import { projects } from './data/projects.js'
+import { projects, isPageAvailable } from './data/projects.js'
 
 // const Header = defineAsyncComponent(() =>
 //   import ('./components/Header.vue')
@@ -61,7 +61,7 @@ const ProjectPage = defineAsyncComponent(() =>
 // Pages still in progress are only served in dev, so they can be built without being public.
 const currentProject = computed(() => {
   const path = route.path.replace(/\/+$/, '')
-  return projects.find(project => project.links?.page === path && (!project.inProgress || import.meta.env.DEV))
+  return projects.find(project => project.links?.page === path && isPageAvailable(project))
 })
 
 import Header from'./components/Header.vue';

@@ -136,7 +136,7 @@
               <div v-if="row.layout === 'bleed'" class="band">
                 <CaseFigure v-for="figure in row.figures" :key="figure.src" :figure="figure" elevated />
               </div>
-              <div v-else :class="{ pair: row.layout === 'pair' }">
+              <div v-else :class="{ pair: row.layout === 'pair', end: row.align === 'end' }">
                 <CaseFigure v-for="figure in row.figures" :key="figure.src" :figure="figure" />
               </div>
             </template>
@@ -769,6 +769,11 @@ export default {
     gap: 1.5rem;
   }
 
+  /* A lone image in a pair sits in the right column */
+  .pair.end > :only-child {
+    grid-column: 2;
+  }
+
   /* Full-bleed: tint spans the viewport, the image keeps the reading width */
   .band {
     margin-inline: calc(50% - 50vw);
@@ -998,6 +1003,10 @@ export default {
     .pair,
     .adjacent {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pair.end > :only-child {
+      grid-column: auto;
     }
 
     .adjacent-link.previous,

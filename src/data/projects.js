@@ -16,11 +16,13 @@
 //                blurred: { src, width, height }, pre-blurred image shown while the project is locked
 //                (the real image is never requested until unlock)
 //   access:      { locked: boolean }  (private: password-gated, see privateAccess.js)
-//   links:       { caseStudy?, overview?, page? }  (page: dedicated project page, /work/<id>, content in caseStudies.js;
-//                caseStudy: external case study, "View project" opens it while there's no released page)
+//   links:       { preview?, overview?, page? }  (page: dedicated project page, /work/<id>, content in caseStudies.js;
+//                preview: external page for a project with no page on the site, shown as a primary
+//                "View project" button with a leading external-link icon)
 //   inProgress:  optional boolean, the dedicated page is still being written: its CTA shows as
-//                disabled with a tooltip (unless caseStudy is set), /work/<id> is only served in dev, and other pages'
-//                previous/next footer shows it as a disabled card in prod. Delete the flag to release the page.
+//                disabled with a tooltip (unless preview is set), /work/<id> is only served in dev, and other pages'
+//                previous/next footer shows it as a disabled card in prod. In dev it behaves as released (CTA and
+//                previous/next lead to the page) so it can be reviewed while written. Delete the flag to release the page.
 // }
 //
 // Asset paths are root-absolute so they also resolve on project pages.
@@ -64,33 +66,32 @@ export const projects = [
     title: 'Akur8',
     role: 'Product Designer',
     year: '2026',
-    headline: 'MVP: Demonstrating power of agentic workflows in 3 months',
-    description: 'Delivered an embedded AI agent MVP by designing its foundational flows, layout, guardrails, and component system.',
+    headline: 'Shipping trustworthy AI agents in a regulated industry, in 3 months',
+    description: 'Designed the flows, guardrails and component system that took an AI agent from proof of concept to a piloted MVP.',
     metrics: [
       { value: '3', label: 'agents built' },
-      { value: '+80', label: 'requests/user/day (pilot)' },
-      { value: '+1.3K', label: 'requests sent/month (1st month)' },
+      { value: '80+', label: 'requests/user/day (pilot)' },
+      { value: '1.3K+', label: 'requests sent/month (1st month)' },
     ],
     testimonial: {
       quote: 'I had the pleasure of collaborating with Tanguy on several projects, including the initial setup of Akur8 agents on our platform. He took a problem with no established patterns and turned it into clear, usable workflows.',
       author: 'Lukas Wenzl',
       job: 'Engineering manager',
-      avatar: null, // TODO: add assets/images/testimonials/piotr.jpg
+      avatar: null, // TODO: add assets/images/testimonials/lukas.jpg
     },
     tags: ['B2B SaaS', 'Insurtech', 'Agentic'],
     cover: {
-      src: '/assets/images/work/node.mp4',
-      poster: '/assets/images/work/node.webp',
+      src: '/assets/images/projects/akur8-agentic-mvp/intro.mp4',
+      poster: '/assets/images/projects/akur8-agentic-mvp/intro.poster.webp',
       alt: 'Node-based canvas with an AI assistant panel proposing coefficient changes',
       width: 1280,
       height: 720,
       blurred: { src: '/assets/images/work/agent-blur.webp', width: 1472, height: 932 },
     },
     access: { locked: true },
-    inProgress: true,
     links: {
       overview: 'https://www.behance.net/gallery/256089095/Building-Agentic-flows-in-3-months',
-      page: '/work/akur8-agentic-mvp', // TODO: case study content in caseStudies.js
+      page: '/work/akur8-agentic-mvp',
     },
   },
   {
@@ -118,19 +119,22 @@ export const projects = [
       height: 1378,
     },
     access: { locked: false },
-    inProgress: true,
     links: {
-      // Behance is the one way in until the dedicated page ships
-      caseStudy: 'https://www.behance.net/gallery/200784759/KLS-Notification-settings',
-      page: '/work/kls-notification-settings', // TODO: case study content in caseStudies.js
+      // No page on the site: Behance is the only way in
+      preview: 'https://www.behance.net/gallery/200784759/KLS-Notification-settings',
     },
   },
 ]
 
-// Where "View project" leads: the dedicated page once released, the external case study
+// Whether the dedicated page can be opened: released pages always, in-progress ones only in dev
+export function isPageAvailable(project) {
+  return Boolean(project.links?.page) && (!project.inProgress || import.meta.env.DEV)
+}
+
+// Where the project leads: the dedicated page once available, the external preview
 // otherwise, or nowhere (null) while the page is in progress with nothing else to show
 export function projectLink(project) {
-  if (project.links?.page && !project.inProgress) return { href: project.links.page, external: false }
-  if (project.links?.caseStudy) return { href: project.links.caseStudy, external: true }
+  if (isPageAvailable(project)) return { href: project.links.page, external: false }
+  if (project.links?.preview) return { href: project.links.preview, external: true, preview: true }
   return null
 }
